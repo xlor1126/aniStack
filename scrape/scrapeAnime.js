@@ -7,7 +7,7 @@ var db = require('../models/db.js');
 var Anime = db.Anime;
 
 var fs = require('fs');
-var errorLog = fs.WriteStream('./logs/anime-' + new Date().getTime() + '.log');
+var errorLog = fs.WriteStream('./logs/scrapeAnime-' + new Date().getTime() + '.log');
 
 var getQ = async.queue(function(task, callback){
 	request(task.url, function(err, res, body){
@@ -55,9 +55,10 @@ var getQ = async.queue(function(task, callback){
 	});
 }, 1);
 
+/*
 for (var i = 1, len = 26200; i < len; i++) {
 	getQ.push({
 		url: 'http://shikimori.org/api/animes/' + i,
 		index: i
 	});
-}
+} */
